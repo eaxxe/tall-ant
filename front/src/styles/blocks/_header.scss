@@ -1,0 +1,27 @@
+@use '../helpers' as *;
+
+.header {
+	&__promo {
+		padding-block: rem(5);
+		text-align: center;
+		border-bottom: var(--border);
+		background-color: var(--color-bg-dark);
+	}
+
+	&__body {
+		padding-block: rem(12);
+
+		&-inner {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			column-gap: 1rem;
+		}
+	}
+
+	&__overlay {
+		@include mobile-above {
+			display: contents;
+		}
+	}
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Тест получения бренда по ID</title>
+</head>
+
+<body>
+	<h1>Получить бренд по ID</h1>
+
+	<label for="brandId">ID бренда:</label>
+	<input type="number" id="brandId" placeholder="Введите ID" />
+	<button onclick="getBrand()">Получить</button>
+
+	<pre id="result"></pre>
+	<div id="image"></div>
+
+	<script>
+		async function getBrand() {
+			const id = document.getElementById('brandId').value;
+			if (!id) {
+				alert('Введите ID');
+				return;
+			}
+
+			try {
+				const response = await fetch(`http://localhost:3000/brands/${id}`);
+				if (!response.ok) {
+					throw new Error(`Ошибка: ${response.status}`);
+				}
+				const brand = await response.json();
+
+				// выводим JSON красиво
+				document.getElementById('result').textContent = JSON.stringify(brand, null, 2);
+
+				// если есть картинка — показываем её
+				const imageDiv = document.getElementById('image');
+				imageDiv.innerHTML = ''; // очищаем старое
+				if (brand.media_url) {
+					const img = document.createElement('img');
+					img.src = `http://localhost:3000/${brand.media_url}`;
+					img.alt = brand.name;
+					img.style.maxWidth = '200px';
+					imageDiv.appendChild(img);
+				}
+			} catch (err) {
+				document.getElementById('result').textContent = err.message;
+			}
+		}
+	</script>
+</body>
+
+</html>
